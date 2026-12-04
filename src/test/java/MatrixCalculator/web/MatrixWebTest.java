@@ -113,6 +113,19 @@ class MatrixWebTest {
         }
     }
 
+    @Test
+    void servesOnlyPackagedPageAssetsWithBrowserSecurityHeaders() throws Exception {
+        HttpResponse<String> page = send(request("/"));
+
+        assertEquals(200, page.statusCode());
+        assertTrue(page.body().contains("Calculadora de matrizes"));
+        assertTrue(page.headers().firstValue("Content-Security-Policy").orElseThrow().contains("frame-ancestors 'none'"));
+        assertEquals("nosniff", page.headers().firstValue("X-Content-Type-Options").orElseThrow());
+        assertEquals(200, send(request("/app.css")).statusCode());
+        assertEquals(200, send(request("/app.js")).statusCode());
+        assertEquals(404, send(request("/%2e%2e/pom.xml")).statusCode());
+    }
+
     private static HttpResponse<String> post(String form) throws Exception {
         return send(postRequest(form));
     }

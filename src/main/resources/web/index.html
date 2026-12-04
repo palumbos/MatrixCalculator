@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Calculadora de matrizes</title>
+    <link rel="stylesheet" href="/app.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <header class="page-header">
+        <div class="layout">
+            <h1>Calculadora de matrizes</h1>
+            <p>Monte uma matriz, escolha a operação e veja o resultado.</p>
+        </div>
+    </header>
+
+    <main class="layout workspace">
+        <form id="calculator" class="panel" action="/calcular" method="post" novalidate>
+            <div class="panel-heading">
+                <h2>Matriz A</h2>
+                <button type="button" id="example" class="secondary">Carregar exemplo</button>
+            </div>
+            <div class="dimensions">
+                <div>
+                    <label for="rows">Linhas</label>
+                    <div class="stepper">
+                        <button type="button" data-dimension="rows" data-step="-1" aria-label="Remover linha">−</button>
+                        <input id="rows" name="linhas" type="number" inputmode="numeric" min="1" max="10" value="2"
+                               aria-describedby="dimension-help">
+                        <button type="button" data-dimension="rows" data-step="1" aria-label="Adicionar linha">+</button>
+                    </div>
+                </div>
+                <div>
+                    <label for="columns">Colunas</label>
+                    <div class="stepper">
+                        <button type="button" data-dimension="columns" data-step="-1" aria-label="Remover coluna">−</button>
+                        <input id="columns" name="colunas" type="number" inputmode="numeric" min="1" max="10" value="2"
+                               aria-describedby="dimension-help">
+                        <button type="button" data-dimension="columns" data-step="1" aria-label="Adicionar coluna">+</button>
+                    </div>
+                </div>
+            </div>
+            <p id="dimension-help" class="hint">De 1 a 10 linhas e colunas.</p>
+            <div class="table-scroll" role="region" aria-label="Células da matriz A" aria-describedby="value-help"
+                 tabindex="0">
+                <table id="matrix" class="matrix"></table>
+            </div>
+            <p id="value-help" class="hint">Use ponto ou vírgula nos valores decimais.</p>
+            <div class="operation">
+                <label for="operation">Operação</label>
+                <select id="operation" name="operacao" aria-describedby="operation-help">
+                    <option value="determinante" data-square>Determinante</option>
+                    <option value="inversa" data-square>Inversa</option>
+                    <option value="transpor">Transposta</option>
+                </select>
+                <p id="operation-help" class="hint" hidden></p>
+            </div>
+            <p id="error" class="error" role="alert"></p>
+            <button type="submit" class="primary">Calcular</button>
+        </form>
+
+        <section class="panel result-panel" aria-labelledby="result-title">
+            <h2 id="result-title">Resultado</h2>
+            <p id="result-status" class="hint" role="status">O resultado aparece aqui após o cálculo.</p>
+            <div id="result"></div>
+        </section>
+        <noscript>Ative o JavaScript no navegador para preencher a matriz e calcular.</noscript>
+    </main>
+</body>
+</html>
