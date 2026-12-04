@@ -1,8 +1,22 @@
 # MatrixCalculator
 
-Calculadora de matrizes para terminal e biblioteca Java de precisão dupla. O projeto foi criado para praticar arquitetura de software e cálculo matricial.
+Calculadora de matrizes para navegador e terminal, com uma biblioteca Java de precisão dupla. O projeto foi criado para praticar arquitetura de software e cálculo matricial.
 
-## Usar a calculadora
+## Usar no navegador
+
+Com Java 17 ou superior, rode o comando abaixo na raiz do projeto após [compilar](#compilar-a-partir-do-código-fonte).
+
+```sh
+java -jar target/MatrixCalculator-1.0-SNAPSHOT.jar web
+```
+
+Abra [http://127.0.0.1:8080](http://127.0.0.1:8080) no navegador. Clique em **Carregar exemplo**, selecione **Determinante** e clique em **Calcular**. Para a matriz de exemplo, o resultado é `10`. Escolha **Inversa** para obter as linhas `[0,3; -0,1]` e `[-0,2; 0,4]`.
+
+Para usar sua própria matriz, digite as dimensões ou altere-as pelos botões `−` e `+`. A grade aceita de 1 a 10 linhas e colunas. Os números podem usar ponto ou vírgula decimal. Matrizes retangulares permitem calcular a transposta.
+
+O servidor funciona offline, atende apenas no endereço local e processa os valores em memória. Pressione `Ctrl+C` no terminal para encerrá-lo.
+
+## Usar no terminal
 
 Você precisa de Java 17 ou superior. Use `java -version` para conferir a versão instalada. Abra um terminal na pasta do arquivo `MatrixCalculator-1.0-SNAPSHOT.jar` e rode o comando de ajuda.
 
@@ -33,6 +47,14 @@ java -jar target/MatrixCalculator-1.0-SNAPSHOT.jar --help
 ```
 
 O comando `mvn verify` executa os testes JUnit e gera o arquivo `target/MatrixCalculator-1.0-SNAPSHOT.jar`. A mesma verificação está configurada no GitHub Actions para pushes e pull requests.
+
+No PowerShell, se o Java 8 estiver antes do JDK no `PATH` ou se o Maven estiver disponível no NetBeans, use os caminhos completos. Ajuste a versão do JDK no exemplo conforme a instalação.
+
+```powershell
+$env:JAVA_HOME = 'C:\Program Files\Eclipse Adoptium\jdk-17.0.19.10-hotspot'
+& 'C:\Program Files\Apache NetBeans\java\maven\bin\mvn.cmd' verify
+& "$env:JAVA_HOME\bin\java.exe" -jar target/MatrixCalculator-1.0-SNAPSHOT.jar web
+```
 
 O código da [calculadora de terminal](src/main/java/MatrixCalculator/cli/MatrixCli.java) chama a API de [operações com matrizes](src/main/java/MatrixCalculator/Matrix.java). Os [testes](src/test/java) incluem exemplos de uso da biblioteca e do terminal.
 
