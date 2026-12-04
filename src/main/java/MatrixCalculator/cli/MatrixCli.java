@@ -5,6 +5,7 @@ import MatrixCalculator.analyzer.MatrixAnalyzer;
 import MatrixCalculator.analyzer.MatrixProperty;
 import MatrixCalculator.exception.MatrixDimensionException;
 import MatrixCalculator.exception.SingularMatrixException;
+import MatrixCalculator.web.MatrixWeb;
 
 import java.io.PrintStream;
 import java.util.Locale;
@@ -15,6 +16,7 @@ public final class MatrixCli {
     private static final String HELP = """
             MatrixCalculator
             Uso: java -jar MatrixCalculator-1.0-SNAPSHOT.jar <operação> <matriz> [argumento]
+                 java -jar MatrixCalculator-1.0-SNAPSHOT.jar web
 
             Separe os valores por espaço e as linhas por ponto e vírgula.
             Coloque cada matriz entre aspas. Use ponto ou vírgula nos decimais.
@@ -41,6 +43,12 @@ public final class MatrixCli {
     }
 
     public static void main(String[] args) {
+        if (args.length == 1 && args[0].equals("web")) {
+            if (!MatrixWeb.launch(System.out, System.err)) {
+                System.exit(2);
+            }
+            return;
+        }
         int exitCode = run(args, System.out, System.err);
         if (exitCode != 0) {
             System.exit(exitCode);
